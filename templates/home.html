@@ -1,53 +1,80 @@
 {{define "content"}}
-<section class="hero">
-    <h1>Bienvenue sur FDN Bank</h1>
-    <p>Explorez et filtrez vos transactions bancaires simulées via l'API Plaid Sandbox.</p>
-    <div class="hero-actions">
-        <a href="/transactions" class="btn btn-primary">Voir les transactions</a>
-        <a href="/favorites" class="btn btn-secondary">Mes favoris</a>
-    </div>
-</section>
+<header class="balance-section">
+    <div class="balance-label">FDN Private Banking</div>
+    <h1 class="balance-amount">FDN Bank</h1>
+    <div class="balance-badge">● Plaid Sandbox Actif</div>
+    <p class="subtitle">Explorez, filtrez et suivez vos flux financiers en temps réel.</p>
+</header>
 
-<section class="stats-grid">
-    <div class="card">
-        <h2>Transactions chargées</h2>
-        <p class="stat-number">{{.TotalCount}}</p>
-        <p class="muted">Données issues de Plaid Sandbox</p>
+<div class="bank-card">
+    <div class="card-header">
+        <div class="card-chip"></div>
+        <span class="card-tier">PRIVATE BLACK</span>
+    </div>
+    <div class="card-number">4929 •••• •••• 8841</div>
+    <div class="card-footer">
+        <div>
+            <div class="card-holder-label">Titulaire</div>
+            <div class="card-holder-name">FDN CLIENT</div>
+        </div>
+        <div>
+            <div class="card-holder-label">Favoris</div>
+            <div class="card-holder-name">{{.FavCount}} actifs</div>
+        </div>
+    </div>
+</div>
+
+<div class="actions-grid">
+    <a href="/transactions" class="action-btn primary">↗<span>Flux</span></a>
+    <a href="/favorites" class="action-btn">★<span>Favoris</span></a>
+    <a href="/transactions?status=Valid%C3%A9e" class="action-btn">✓<span>Validées</span></a>
+    <a href="/about" class="action-btn">◈<span>Infos</span></a>
+</div>
+
+<section class="transactions-panel">
+    <div class="panel-header">
+        <h2 class="panel-title">Vue d'ensemble</h2>
     </div>
 
-    <div class="card">
-        <h2>Favoris enregistrés</h2>
-        <p class="stat-number">{{.FavCount}}</p>
-        <p class="muted">Sauvegardés dans favorites.json</p>
+    <div class="kpi-row">
+        <div class="kpi-box">
+            <span class="kpi-label">Transactions</span>
+            <strong class="kpi-value">{{.TotalCount}}</strong>
+            <span class="kpi-sub">Plaid Sandbox</span>
+        </div>
+        <div class="kpi-box">
+            <span class="kpi-label">Favoris</span>
+            <strong class="kpi-value">{{.FavCount}}</strong>
+            <span class="kpi-sub">favorites.json</span>
+        </div>
     </div>
 
-    <div class="card">
-        <h2>Recherche &amp; Filtres</h2>
-        <p>Cherchez par mot-clé, filtrez par catégorie, statut ou montant minimum, et naviguez page par page.</p>
-    </div>
+    <p class="panel-desc">
+        Recherchez par mot-clé, filtrez par catégorie, statut ou montant minimum, puis naviguez page par page.
+    </p>
 </section>
 
 {{if .Transactions}}
-<section class="section-block">
-    <div class="section-header">
-        <h2>Aperçu récent</h2>
-        <a href="/transactions">Tout afficher →</a>
+<section class="transactions-panel">
+    <div class="panel-header">
+        <h2 class="panel-title">Activité récente</h2>
+        <a href="/transactions" class="panel-link">Tout voir →</a>
     </div>
 
-    <div class="cards-list">
-        {{range $index, $tx := .Transactions}}
-            {{if lt $index 4}}
-            <article class="card tx-card">
-                <div class="tx-top">
-                    <strong>{{$tx.Name}}</strong>
-                    <span class="amount">{{printf "%.2f" $tx.Amount}} €</span>
+    {{range $index, $tx := .Transactions}}
+        {{if lt $index 4}}
+        <div class="transaction-item">
+            <div class="tx-left">
+                <div class="tx-icon">↗</div>
+                <div>
+                    <div class="tx-title"><a href="/transactions/{{$tx.ID}}">{{$tx.Name}}</a></div>
+                    <div class="tx-date">{{$tx.Category}} • {{$tx.Date}} • {{$tx.Status}}</div>
                 </div>
-                <p class="muted">{{$tx.Category}} • {{$tx.Date}} • {{$tx.Status}}</p>
-                <a href="/transactions/{{$tx.ID}}" class="btn-link">Voir les détails</a>
-            </article>
-            {{end}}
+            </div>
+            <div class="tx-amount">{{printf "%.2f" $tx.Amount}} €</div>
+        </div>
         {{end}}
-    </div>
+    {{end}}
 </section>
 {{end}}
 {{end}}

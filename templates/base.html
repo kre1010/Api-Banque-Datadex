@@ -4,31 +4,34 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>{{.Title}}</title>
+    <title>{{.Title}} — FDN Bank</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="/static/style.css">
 </head>
 <body>
-    <header class="site-header">
-        <div class="container header-inner">
-            <a href="/" class="logo">DataDex</a>
-            <nav class="nav">
-                <a href="/" class="{{if eq .ActivePage "home"}}active{{end}}">Accueil</a>
-                <a href="/transactions" class="{{if eq .ActivePage "transactions"}}active{{end}}">Transactions</a>
-                <a href="/favorites" class="{{if eq .ActivePage "favorites"}}active{{end}}">Favoris</a>
-                <a href="/about" class="{{if eq .ActivePage "about"}}active{{end}}">À propos</a>
-            </nav>
-        </div>
-    </header>
+    <div class="app-shell">
+        <header class="site-header">
+            <div class="header-inner">
+                <a href="/" class="logo">FDN <span>PRIVATE</span></a>
+                <nav class="nav">
+                    <a href="/" class="nav-link {{if eq .ActivePage "home"}}active{{end}}">Accueil</a>
+                    <a href="/transactions" class="nav-link {{if eq .ActivePage "transactions"}}active{{end}}">Transactions</a>
+                    <a href="/favorites" class="nav-link {{if eq .ActivePage "favorites"}}active{{end}}">Favoris</a>
+                    <a href="/about" class="nav-link {{if eq .ActivePage "about"}}active{{end}}">À propos</a>
+                </nav>
+            </div>
+        </header>
 
-    <main class="container main-content">
-        {{template "content" .}}
-    </main>
+        <main class="app-container">
+            {{template "content" .}}
+        </main>
 
-    <footer class="site-footer">
-        <div class="container">
-            <p>DataDex — Projet Go avec l'API Plaid Sandbox</p>
-        </div>
-    </footer>
+        <footer class="site-footer">
+            <p>FDN Bank / DataDex — Environnement Plaid Sandbox</p>
+        </footer>
+    </div>
 </body>
 </html>
 {{end}}

@@ -1,224 +1,545 @@
 /* ==========================================================================
-   1. VARIABLES & DESIGN TOKENS (PRIVATE BANKING EDITION)
+   FDN PRIVATE BANKING — NOIR & OR (SWISS / US PRIVATE WEALTH THEME)
    ========================================================================== */
-:root {
-  /* Palette de fonds ultra-sombres */
-  --bg-main: #060709;
-  --bg-surface: rgba(18, 20, 26, 0.72);
-  --bg-surface-hover: rgba(28, 31, 40, 0.85);
-  
-  /* Accents & Métaux précieux */
-  --accent-emerald: #10b981;
-  --accent-emerald-glow: rgba(16, 185, 129, 0.18);
-  --accent-gold: #d4af37;
-  --accent-gold-gradient: linear-gradient(135deg, #f3e5ab 0%, #d4af37 50%, #aa8018 100%);
-  
-  /* Textes */
-  --text-primary: #f8fafc;
-  --text-secondary: #94a3b8;
-  --text-muted: #475569;
 
-  /* Bordures & Effets de verre */
-  --border-subtle: rgba(255, 255, 255, 0.07);
-  --border-highlight: rgba(255, 255, 255, 0.16);
-  --blur-glass: blur(20px);
+:root {
+  /* Surfaces */
+  --bg-canvas: #060709;
+  --bg-surface: rgba(15, 17, 22, 0.9);
+  --bg-surface-hover: rgba(24, 27, 35, 0.96);
+  --bg-input: rgba(6, 7, 10, 0.85);
+
+  /* Bordures & Effets */
+  --border-subtle: rgba(212, 175, 55, 0.16);
+  --border-highlight: rgba(212, 175, 55, 0.48);
+  --blur-glass: blur(14px);
+  --shadow-luxury: 0 22px 55px rgba(0, 0, 0, 0.68);
 
   /* Typographie */
-  --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
-  --font-mono: 'JetBrains Mono', monospace;
+  --font-sans: "Inter", "Segoe UI", -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-display: "Playfair Display", Georgia, serif;
+  --font-mono: "JetBrains Mono", "Fira Code", ui-monospace, SFMono-Regular, monospace;
 
-  /* Rayons & Ombres */
-  --radius-xl: 24px;
-  --radius-lg: 16px;
+  --text-primary: #f5f3ee;
+  --text-secondary: #a8a296;
+  --text-muted: #6e6a62;
+
+  /* Or & Statuts */
+  --gold-primary: #d4af37;
+  --gold-light: #f3d27a;
+  --gold-dark: #9a7b1c;
+  --gold-glow: rgba(212, 175, 55, 0.14);
+
+  --emerald-ok: #34d399;
+  --emerald-glow: rgba(52, 211, 153, 0.14);
+
+  /* Rayons */
+  --radius-sm: 8px;
   --radius-md: 12px;
-  --shadow-luxury: 0 25px 50px -12px rgba(0, 0, 0, 0.75);
+  --radius-lg: 18px;
+  --radius-xl: 24px;
 }
 
-/* ==========================================================================
-   2. RESET & BASE
-   ========================================================================== */
-* {
+*,
+*::before,
+*::after {
   box-sizing: border-box;
   margin: 0;
   padding: 0;
 }
 
+html,
 body {
-  background-color: var(--bg-main);
-  /* Halo lumineux subtil en arrière-plan */
-  background-image: 
-    radial-gradient(circle at 15% 10%, rgba(16, 185, 129, 0.08) 0%, transparent 40%),
-    radial-gradient(circle at 85% 90%, rgba(212, 175, 55, 0.06) 0%, transparent 40%);
+  min-height: 100%;
+  background-color: var(--bg-canvas);
+  background-image:
+    radial-gradient(ellipse 80% 45% at 50% -10%, rgba(212, 175, 55, 0.14), transparent 70%),
+    radial-gradient(circle at 88% 22%, rgba(154, 123, 28, 0.08), transparent 45%),
+    linear-gradient(180deg, #060709 0%, #0b0d12 55%, #060709 100%);
   color: var(--text-primary);
   font-family: var(--font-sans);
+  line-height: 1.5;
   -webkit-font-smoothing: antialiased;
-  min-height: 100vh;
-  display: flex;
-  justify-content: center;
-  padding: 2rem 1rem;
 }
 
-.app-container {
+/* ==========================================================================
+   SHELL & HEADER
+   ========================================================================== */
+
+.app-shell {
   width: 100%;
-  max-width: 440px; /* Format mobile-first ultra-clean (élargissable pour desktop) */
+  max-width: 780px;
+  margin: 0 auto;
+  padding: 1.5rem 1rem 2.5rem;
   display: flex;
   flex-direction: column;
-  gap: 1.75rem;
-}
-
-/* ==========================================================================
-   3. SOLDE & HEADER
-   ========================================================================== */
-.balance-section {
-  text-align: center;
-  padding: 1rem 0;
-}
-
-.balance-label {
-  font-size: 0.75rem;
-  text-transform: uppercase;
-  letter-spacing: 0.14em;
-  color: var(--text-secondary);
-  margin-bottom: 0.5rem;
-}
-
-.balance-amount {
-  font-size: 2.75rem;
-  font-weight: 700;
-  letter-spacing: -0.03em;
-  /* Indispensable en fintech : évite que les chiffres sautent quand ils changent */
-  font-variant-numeric: tabular-nums;
-  background: linear-gradient(180deg, #ffffff 30%, #94a3b8 100%);
-  -webkit-background-clip: text;
-  background-clip: text;
-  -webkit-text-fill-color: transparent;
-}
-
-.balance-badge {
-  display: inline-flex;
   align-items: center;
-  gap: 6px;
-  margin-top: 0.75rem;
-  padding: 4px 12px;
-  border-radius: 999px;
-  background: var(--accent-emerald-glow);
-  border: 1px solid rgba(16, 185, 129, 0.3);
-  color: var(--accent-emerald);
-  font-size: 0.8rem;
-  font-weight: 600;
+  gap: 1.35rem;
 }
 
-/* ==========================================================================
-   4. CARTE BANCAIRE BLACK / METAL (EFFET 3D & REFLET)
-   ========================================================================== */
-.bank-card {
-  position: relative;
-  aspect-ratio: 1.586 / 1; /* Proportions exactes d'une vraie carte bancaire (ISO/IEC 7810) */
-  border-radius: var(--radius-xl);
-  padding: 1.75rem;
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-  overflow: hidden;
-  
-  /* Texture carbone / métal brossé sombre */
-  background: linear-gradient(135deg, #161920 0%, #090a0d 60%, #121619 100%);
-  border: 1px solid var(--border-highlight);
-  box-shadow: var(--shadow-luxury), inset 0 1px 1px rgba(255, 255, 255, 0.2);
-  transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.4s ease;
-  cursor: pointer;
-}
-
-.bank-card:hover {
-  transform: translateY(-6px) scale(1.01);
-  box-shadow: 0 30px 60px -15px rgba(0, 0, 0, 0.9), 0 0 30px rgba(16, 185, 129, 0.15);
-}
-
-/* Reflet lumineux diagonal sur la carte */
-.bank-card::before {
-  content: "";
-  position: absolute;
-  top: -50%;
-  left: -50%;
-  width: 200%;
-  height: 200%;
-  background: linear-gradient(
-    to bottom right,
-    rgba(255, 255, 255, 0) 40%,
-    rgba(255, 255, 255, 0.07) 50%,
-    rgba(255, 255, 255, 0) 60%
-  );
-  transform: rotate(25deg);
-  pointer-events: none;
-}
-
-.card-header {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-}
-
-.card-tier {
-  font-size: 0.7rem;
-  font-weight: 700;
-  letter-spacing: 0.2em;
-  text-transform: uppercase;
-  background: var(--accent-gold-gradient);
-  -webkit-background-clip: text;
-  background-clip: text;
-  -webkit-text-fill-color: transparent;
-}
-
-/* Puce EMV métallique réaliste */
-.card-chip {
-  width: 42px;
-  height: 30px;
-  border-radius: 6px;
-  background: linear-gradient(135deg, #e2e8f0 0%, #94a3b8 50%, #cbd5e1 100%);
-  border: 1px solid rgba(0, 0, 0, 0.4);
-  position: relative;
-}
-
-.card-number {
-  font-family: var(--font-mono);
-  font-size: 1.15rem;
-  letter-spacing: 0.16em;
-  color: rgba(255, 255, 255, 0.9);
-  text-shadow: 0 2px 4px rgba(0, 0, 0, 0.6);
-}
-
-.card-footer {
-  display: flex;
-  justify-content: space-between;
-  align-items: flex-end;
-}
-
-.card-holder-label {
-  font-size: 0.6rem;
-  text-transform: uppercase;
-  letter-spacing: 0.12em;
-  color: var(--text-secondary);
-}
-
-.card-holder-name {
-  font-size: 0.85rem;
-  font-weight: 600;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  margin-top: 2px;
-}
-
-/* ==========================================================================
-   5. BOUTONS D'ACTION RAPIDE (GLASSMORPHISM)
-   ========================================================================== */
-.actions-grid {
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 0.75rem;
-}
-
-.action-btn {
+.site-header {
+  width: 100%;
   background: var(--bg-surface);
   -webkit-backdrop-filter: var(--blur-glass);
   backdrop-filter: var(--blur-glass);
-  border: 1
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-xl);
+  padding: 0.9rem 1.25rem;
+  box-shadow: var(--shadow-luxury);
+}
+
+.header-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+.logo {
+  text-decoration: none;
+  color: var(--gold-light);
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 1.05rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+}
+
+.logo span {
+  font-family: var(--font-sans);
+  font-size: 0.62rem;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  padding: 3px 8px;
+  border-radius: 999px;
+  background: linear-gradient(135deg, rgba(212, 175, 55, 0.24), rgba(212, 175, 55, 0.06));
+  color: var(--gold-light);
+  border: 1px solid rgba(212, 175, 55, 0.42);
+}
+
+.nav {
+  display: flex;
+  align-items: center;
+  gap: 0.3rem;
+  flex-wrap: wrap;
+}
+
+.nav-link {
+  text-decoration: none;
+  color: var(--text-secondary);
+  font-size: 0.8rem;
+  font-weight: 500;
+  padding: 0.45rem 0.8rem;
+  border-radius: var(--radius-md);
+  border: 1px solid transparent;
+  transition: all 0.2s ease;
+}
+
+.nav-link:hover {
+  color: var(--gold-light);
+  background: rgba(212, 175, 55, 0.07);
+  border-color: rgba(212, 175, 55, 0.2);
+}
+
+.nav-link.active {
+  color: var(--gold-light);
+  background: linear-gradient(135deg, rgba(212, 175, 55, 0.2), rgba(212, 175, 55, 0.05));
+  border-color: var(--border-highlight);
+}
+
+.subtitle {
+  margin-top: 0.65rem;
+  padding-top: 0.65rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.06);
+  font-size: 0.84rem;
+  color: var(--text-secondary);
+}
+
+/* ==========================================================================
+   CARTES, SECTIONS & TYPOGRAPHIE
+   ========================================================================== */
+
+section,
+.card,
+.panel,
+.hero-card,
+.balance-section {
+  width: 100%;
+  background: var(--bg-surface);
+  -webkit-backdrop-filter: var(--blur-glass);
+  backdrop-filter: var(--blur-glass);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-xl);
+  padding: 1.3rem 1.4rem;
+  box-shadow: var(--shadow-luxury);
+}
+
+h1,
+h2,
+h3 {
+  font-family: var(--font-display);
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  color: var(--text-primary);
+}
+
+h1 {
+  font-size: 1.75rem;
+  line-height: 1.2;
+  background: linear-gradient(135deg, #ffffff 15%, var(--gold-light) 85%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+h2 {
+  font-size: 1.15rem;
+  margin-bottom: 0.85rem;
+}
+
+a {
+  color: var(--gold-light);
+}
+
+.balance-section.compact .balance-amount,
+.balance-amount {
+  font-family: var(--font-mono);
+  font-size: 2.1rem;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  color: var(--gold-light);
+}
+
+a.action-btn,
+button.action-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  text-decoration: none;
+  color: var(--text-primary);
+  font-size: 0.8rem;
+  font-weight: 500;
+  padding: 0.45rem 0.75rem;
+  border-radius: var(--radius-md);
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid var(--border-subtle);
+  transition: all 0.2s ease;
+}
+
+a.action-btn:hover,
+button.action-btn:hover {
+  border-color: var(--border-highlight);
+  color: var(--gold-light);
+  background: var(--gold-glow);
+}
+
+/* ==========================================================================
+   KPI & STATISTIQUES
+   ========================================================================== */
+
+.kpi-row {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 0.85rem;
+  margin-bottom: 0.9rem;
+}
+
+.kpi-box {
+  background: linear-gradient(160deg, rgba(255, 255, 255, 0.03), rgba(212, 175, 55, 0.035));
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  padding: 0.95rem 1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.kpi-label {
+  font-size: 0.68rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  color: var(--gold-primary);
+}
+
+.kpi-value {
+  font-family: var(--font-mono);
+  font-size: 1.5rem;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  color: var(--text-primary);
+}
+
+.kpi-sub {
+  font-size: 0.72rem;
+  color: var(--text-muted);
+}
+
+.panel-desc {
+  font-size: 0.82rem;
+  color: var(--text-secondary);
+  line-height: 1.55;
+}
+
+.panel-link,
+.tx-title a {
+  text-decoration: none;
+  color: inherit;
+}
+
+.panel-link {
+  font-size: 0.8rem;
+  color: var(--gold-light);
+  font-weight: 500;
+}
+
+.panel-link:hover {
+  text-decoration: underline;
+}
+
+/* ==========================================================================
+   LISTE DE TRANSACTIONS
+   ========================================================================== */
+
+.tx-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+}
+
+.tx-item,
+.tx-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.85rem 1rem;
+  border-radius: var(--radius-md);
+  background: rgba(255, 255, 255, 0.02);
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  transition: all 0.2s ease;
+}
+
+.tx-item:hover,
+.tx-row:hover {
+  background: var(--bg-surface-hover);
+  border-color: var(--border-subtle);
+}
+
+.tx-title {
+  font-weight: 600;
+  font-size: 0.92rem;
+  color: var(--text-primary);
+}
+
+.tx-title a:hover {
+  text-decoration: underline;
+  color: var(--gold-light);
+}
+
+.tx-meta {
+  font-size: 0.76rem;
+  color: var(--text-secondary);
+  margin-top: 0.15rem;
+}
+
+.tx-amount {
+  font-family: var(--font-mono);
+  font-weight: 600;
+  font-size: 0.92rem;
+  font-variant-numeric: tabular-nums;
+  color: var(--gold-light);
+}
+
+.tx-right-col {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 0.35rem;
+}
+
+.tx-mini-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.inline-form {
+  display: inline;
+}
+
+.mini-link,
+.mini-btn {
+  font-size: 0.72rem;
+  padding: 0.24rem 0.6rem;
+  border-radius: var(--radius-sm);
+  text-decoration: none;
+  border: 1px solid var(--border-subtle);
+  background: rgba(255, 255, 255, 0.04);
+  color: var(--text-secondary);
+  cursor: pointer;
+  transition: all 0.18s ease;
+}
+
+.mini-link:hover {
+  color: var(--text-primary);
+  border-color: var(--border-highlight);
+}
+
+.mini-btn {
+  color: var(--gold-light);
+  border-color: rgba(212, 175, 55, 0.35);
+  background: var(--gold-glow);
+}
+
+.mini-btn:hover {
+  background: rgba(212, 175, 55, 0.24);
+}
+
+/* ==========================================================================
+   FORMULAIRE DE FILTRES & BOUTONS
+   ========================================================================== */
+
+.filters-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+  gap: 0.85rem;
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.field label {
+  font-size: 0.72rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--text-secondary);
+  font-weight: 500;
+}
+
+.field input,
+.field select {
+  background: var(--bg-input);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  padding: 0.62rem 0.78rem;
+  color: var(--text-primary);
+  font-family: var(--font-sans);
+  font-size: 0.85rem;
+  outline: none;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.field input:focus,
+.field select:focus {
+  border-color: var(--gold-primary);
+  box-shadow: 0 0 0 3px var(--gold-glow);
+}
+
+.form-actions {
+  display: flex;
+  gap: 0.65rem;
+  margin-top: 1rem;
+  flex-wrap: wrap;
+}
+
+.btn-pill {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.58rem 1.05rem;
+  border-radius: var(--radius-md);
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 0.03em;
+  text-decoration: none;
+  cursor: pointer;
+  border: 1px solid var(--border-subtle);
+  transition: all 0.2s ease;
+}
+
+.btn-pill.primary {
+  background: linear-gradient(135deg, #e5c158 0%, #b89222 100%);
+  border-color: var(--gold-light);
+  color: #090a0d;
+}
+
+.btn-pill.primary:hover {
+  filter: brightness(1.08);
+  transform: translateY(-1px);
+}
+
+.btn-pill.secondary {
+  background: rgba(255, 255, 255, 0.04);
+  color: var(--text-primary);
+}
+
+.btn-pill.secondary:hover {
+  border-color: var(--border-highlight);
+  color: var(--gold-light);
+  transform: translateY(-1px);
+}
+
+/* ==========================================================================
+   ÉTAT VIDE, PAGINATION & FOOTER
+   ========================================================================== */
+
+.empty-state {
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.85rem;
+  padding: 1.5rem 1rem;
+  color: var(--text-secondary);
+}
+
+.pagination {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-lg);
+  padding: 0.75rem 1rem;
+}
+
+.page-info {
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  color: var(--gold-light);
+}
+
+.site-footer {
+  width: 100%;
+  text-align: center;
+  font-size: 0.75rem;
+  letter-spacing: 0.06em;
+  color: var(--text-muted);
+  padding-top: 0.25rem;
+  padding-bottom: 1rem;
+}
+
+@media (max-width: 560px) {
+  .kpi-row {
+    grid-template-columns: 1fr;
+  }
+
+  .tx-item,
+  .tx-row {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .tx-right-col {
+    align-items: flex-start;
+  }
+}

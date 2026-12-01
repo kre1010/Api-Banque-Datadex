@@ -1,11 +1,18 @@
 {{define "content"}}
-<section class="page-header">
-    <h1>Transactions</h1>
-    <p class="muted">{{.Result.TotalItems}} transaction(s) trouvée(s) — Page {{.Result.CurrentPage}} sur {{.Result.TotalPages}}</p>
-</section>
+<header class="balance-section compact">
+    <div class="balance-label">Journal des opérations</div>
+    <h1 class="balance-amount">Transactions</h1>
+    <div class="balance-badge">
+        {{.Result.TotalItems}} résultat(s) • Page {{.Result.CurrentPage}} / {{.Result.TotalPages}}
+    </div>
+</header>
 
 <!-- Formulaire de recherche (FT1), filtres cumulables (FT2) et taille de page (FT3) -->
-<form method="GET" action="/transactions" class="filters-form card">
+<form method="GET" action="/transactions" class="transactions-panel filter-panel">
+    <div class="panel-header">
+        <h2 class="panel-title">Filtres &amp; Recherche</h2>
+    </div>
+
     <div class="filters-grid">
         <div class="field">
             <label for="q">Recherche (nom ou catégorie)</label>
@@ -47,41 +54,45 @@
     </div>
 
     <div class="form-actions">
-        <button type="submit" class="btn btn-primary">Appliquer</button>
-        <a href="/transactions" class="btn btn-secondary">Réinitialiser</a>
+        <button type="submit" class="btn-pill primary">Appliquer</button>
+        <a href="/transactions" class="btn-pill secondary">Réinitialiser</a>
     </div>
 </form>
 
 <!-- Liste des transactions -->
 {{if .Result.Items}}
-<section class="cards-list">
+<section class="transactions-panel">
+    <div class="panel-header">
+        <h2 class="panel-title">Opérations</h2>
+    </div>
+
     {{range .Result.Items}}
-    <article class="card tx-card">
-        <div class="tx-top">
+    <div class="transaction-item tx-row-extended">
+        <div class="tx-left">
+            <div class="tx-icon">◈</div>
             <div>
-                <h3><a href="/transactions/{{.ID}}">{{.Name}}</a></h3>
-                <p class="muted">{{.Category}} • {{.Date}} • {{.Status}}</p>
-            </div>
-            <div class="tx-right">
-                <span class="amount">{{printf "%.2f" .Amount}} €</span>
+                <div class="tx-title"><a href="/transactions/{{.ID}}">{{.Name}}</a></div>
+                <div class="tx-date">{{.Category}} • {{.Date}} • {{.Status}}</div>
             </div>
         </div>
 
-        <div class="tx-actions">
-            <a href="/transactions/{{.ID}}" class="btn btn-secondary btn-sm">Détails</a>
-
-            <form method="POST" action="/favorites/add" class="inline-form">
-                <input type="hidden" name="id" value="{{.ID}}">
-                <button type="submit" class="btn btn-primary btn-sm">+ Favoris</button>
-            </form>
+        <div class="tx-right-col">
+            <div class="tx-amount">{{printf "%.2f" .Amount}} €</div>
+            <div class="tx-mini-actions">
+                <a href="/transactions/{{.ID}}" class="mini-link">Détails</a>
+                <form method="POST" action="/favorites/add" class="inline-form">
+                    <input type="hidden" name="id" value="{{.ID}}">
+                    <button type="submit" class="mini-btn">+ Favoris</button>
+                </form>
+            </div>
         </div>
-    </article>
+    </div>
     {{end}}
 </section>
 {{else}}
-<div class="card empty-state">
-    <p>Aucune transaction ne correspond à ta recherche ou à tes filtres.</p>
-    <a href="/transactions" class="btn btn-secondary">Voir toutes les transactions</a>
+<div class="transactions-panel empty-state">
+    <p class="panel-desc">Aucune transaction ne correspond à ta recherche ou à tes filtres.</p>
+    <a href="/transactions" class="btn-pill secondary">Voir toutes les transactions</a>
 </div>
 {{end}}
 
@@ -89,13 +100,13 @@
 {{if gt .Result.TotalPages 1}}
 <nav class="pagination" aria-label="Pagination">
     {{if gt .Result.CurrentPage 1}}
-        <a class="btn btn-secondary btn-sm" href="/transactions?page={{minus .Result.CurrentPage 1}}&amp;limit={{.Result.PageSize}}&amp;q={{.Filters.Query}}&amp;category={{.Filters.Category}}&amp;status={{.Filters.Status}}&amp;min_amount={{if gt .Filters.MinAmount 0.0}}{{.Filters.MinAmount}}{{end}}">← Précédent</a>
+        <a class="btn-pill secondary" href="/transactions?page={{minus .Result.CurrentPage 1}}&amp;limit={{.PageSize}}&amp;q={{.Filters.Query}}&amp;category={{.Filters.Category}}&amp;status={{.Filters.Status}}&amp;min_amount={{if gt .Filters.MinAmount 0.0}}{{.Filters.MinAmount}}{{end}}">← Précédent</a>
     {{end}}
 
     <span class="page-info">Page {{.Result.CurrentPage}} / {{.Result.TotalPages}}</span>
 
     {{if lt .Result.CurrentPage .Result.TotalPages}}
-        <a class="btn btn-secondary btn-sm" href="/transactions?page={{plus .Result.CurrentPage 1}}&amp;limit={{.Result.PageSize}}&amp;q={{.Filters.Query}}&amp;category={{.Filters.Category}}&amp;status={{.Filters.Status}}&amp;min_amount={{if gt .Filters.MinAmount 0.0}}{{.Filters.MinAmount}}{{end}}">Suivant →</a>
+        <a class="btn-pill secondary" href="/transactions?page={{plus .Result.CurrentPage 1}}&amp;limit={{.PageSize}}&amp;q={{.Filters.Query}}&amp;category={{.Filters.Category}}&amp;status={{.Filters.Status}}&amp;min_amount={{if gt .Filters.MinAmount 0.0}}{{.Filters.MinAmount}}{{end}}">Suivant →</a>
     {{end}}
 </nav>
 {{end}}
