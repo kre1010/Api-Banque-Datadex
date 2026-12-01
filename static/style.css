@@ -1,21 +1,16 @@
-/* ==========================================================================
-   FDN PRIVATE BANKING — NOIR & OR (SWISS / US PRIVATE WEALTH THEME)
-   ========================================================================== */
 
 :root {
-  /* Surfaces */
+
   --bg-canvas: #060709;
   --bg-surface: rgba(15, 17, 22, 0.9);
   --bg-surface-hover: rgba(24, 27, 35, 0.96);
   --bg-input: rgba(6, 7, 10, 0.85);
 
-  /* Bordures & Effets */
   --border-subtle: rgba(212, 175, 55, 0.16);
   --border-highlight: rgba(212, 175, 55, 0.48);
   --blur-glass: blur(14px);
   --shadow-luxury: 0 22px 55px rgba(0, 0, 0, 0.68);
 
-  /* Typographie */
   --font-sans: "Inter", "Segoe UI", -apple-system, BlinkMacSystemFont, sans-serif;
   --font-display: "Playfair Display", Georgia, serif;
   --font-mono: "JetBrains Mono", "Fira Code", ui-monospace, SFMono-Regular, monospace;
@@ -24,7 +19,6 @@
   --text-secondary: #a8a296;
   --text-muted: #6e6a62;
 
-  /* Or & Statuts */
   --gold-primary: #d4af37;
   --gold-light: #f3d27a;
   --gold-dark: #9a7b1c;
@@ -33,7 +27,6 @@
   --emerald-ok: #34d399;
   --emerald-glow: rgba(52, 211, 153, 0.14);
 
-  /* Rayons */
   --radius-sm: 8px;
   --radius-md: 12px;
   --radius-lg: 18px;
@@ -62,9 +55,6 @@ body {
   -webkit-font-smoothing: antialiased;
 }
 
-/* ==========================================================================
-   SHELL & HEADER
-   ========================================================================== */
 
 .app-shell {
   width: 100%;
@@ -236,9 +226,6 @@ button.action-btn:hover {
   background: var(--gold-glow);
 }
 
-/* ==========================================================================
-   KPI & STATISTIQUES
-   ========================================================================== */
 
 .kpi-row {
   display: grid;
@@ -299,10 +286,6 @@ button.action-btn:hover {
 .panel-link:hover {
   text-decoration: underline;
 }
-
-/* ==========================================================================
-   LISTE DE TRANSACTIONS
-   ========================================================================== */
 
 .tx-list {
   display: flex;
@@ -399,9 +382,6 @@ button.action-btn:hover {
   background: rgba(212, 175, 55, 0.24);
 }
 
-/* ==========================================================================
-   FORMULAIRE DE FILTRES & BOUTONS
-   ========================================================================== */
 
 .filters-grid {
   display: grid;
@@ -485,10 +465,6 @@ button.action-btn:hover {
   color: var(--gold-light);
   transform: translateY(-1px);
 }
-
-/* ==========================================================================
-   ÉTAT VIDE, PAGINATION & FOOTER
-   ========================================================================== */
 
 .empty-state {
   text-align: center;
