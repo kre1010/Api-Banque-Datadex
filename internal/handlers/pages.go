@@ -136,7 +136,6 @@ func (h *AppHandler) getTransactions() ([]finance.Transaction, error) {
 		token = accToken
 	}
 
-	// En Sandbox, Plaid met parfois quelques secondes à préparer les transactions
 	var rawTx []plaid.Transaction
 	var err error
 	for i := 0; i < 6; i++ {
@@ -167,7 +166,6 @@ func (h *AppHandler) getTransactions() ([]finance.Transaction, error) {
 	return converted, nil
 }
 
-// GET /
 func (h *AppHandler) Home(w http.ResponseWriter, r *http.Request) {
 	if r.URL.Path != "/" {
 		h.renderError(w, http.StatusNotFound, "La page demandée n'existe pas.")
